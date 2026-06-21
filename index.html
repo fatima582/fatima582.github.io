@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cisse Fatoumata Gnoi — Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--orange:#D4780A;--gold:#F5A623;--light-orange:#FEF3E2;}
+body{font-family:'Segoe UI',sans-serif;background:#fff;color:#1A1A1A;}
+nav{position:sticky;top:0;background:rgba(255,255,255,0.97);border-bottom:1px solid #f0e4d0;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px;z-index:100;}
+.logo{font-weight:700;font-size:17px;color:var(--orange);}
+.nav-links{display:flex;gap:1.5rem;}
+.nav-links a{font-size:13px;color:#555;text-decoration:none;}
+.nav-links a:hover{color:var(--orange);}
+.hero{background:linear-gradient(135deg,#FFF8F0 0%,#FEF0D8 100%);padding:4rem 3rem;display:flex;align-items:center;gap:3rem;flex-wrap:wrap;}
+.avatar{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--gold));display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:#fff;flex-shrink:0;}
+.hero-text h1{font-size:28px;font-weight:700;margin-bottom:6px;}
+.hero-text .subtitle{font-size:15px;color:var(--orange);font-weight:600;margin-bottom:10px;}
+.hero-text p{font-size:14px;color:#555;line-height:1.7;max-width:520px;}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.badge{background:var(--light-orange);color:var(--orange);font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;}
+.contact-row{display:flex;gap:1.5rem;margin-top:14px;flex-wrap:wrap;}
+.contact-row span{font-size:13px;color:#666;display:flex;align-items:center;gap:5px;}
+.contact-row i{color:var(--orange);font-size:15px;}
+section{padding:3rem;}
+section:nth-child(even){background:#FAFAFA;}
+.section-title{font-size:18px;font-weight:700;border-left:4px solid var(--orange);padding-left:12px;margin-bottom:1.5rem;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;}
+.skill-card{background:#fff;border:1px solid #f0e4d0;border-radius:10px;padding:14px;text-align:center;}
+.skill-card i{font-size:24px;color:var(--orange);margin-bottom:8px;display:block;}
+.skill-card .name{font-size:13px;font-weight:600;}
+.skill-card .level{font-size:11px;color:#888;margin-top:3px;}
+.skill-bar{height:4px;background:#f0e4d0;border-radius:4px;margin-top:8px;}
+.skill-fill{height:4px;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:4px;}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.project-card{background:#fff;border:1px solid #f0e4d0;border-radius:12px;padding:1.25rem;}
+.proj-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.proj-icon{width:38px;height:38px;background:var(--light-orange);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.proj-icon i{font-size:18px;color:var(--orange);}
+.proj-title{font-size:14px;font-weight:700;}
+.proj-org{font-size:11px;color:#888;}
+.proj-desc{font-size:13px;color:#555;line-height:1.6;margin-bottom:10px;}
+.proj-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.tag{background:#F3F4F6;color:#555;font-size:11px;padding:3px 8px;border-radius:4px;}
+.timeline{position:relative;padding-left:24px;}
+.timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:#f0e4d0;}
+.tl-item{position:relative;margin-bottom:1.5rem;}
+.tl-dot{position:absolute;left:-21px;top:4px;width:12px;height:12px;background:var(--orange);border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px var(--orange);}
+.tl-content{background:#fff;border:1px solid #f0e4d0;border-radius:10px;padding:12px 16px;}
+.tl-date{font-size:11px;color:var(--orange);font-weight:600;margin-bottom:4px;}
+.tl-title{font-size:14px;font-weight:700;margin-bottom:3px;}
+.tl-sub{font-size:12px;color:#888;}
+.exp-card{background:#fff;border:1px solid #f0e4d0;border-radius:12px;padding:1.25rem;display:flex;gap:16px;margin-bottom:12px;}
+.exp-logo{width:44px;height:44px;background:var(--light-orange);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.exp-logo i{font-size:20px;color:var(--orange);}
+.exp-title{font-size:14px;font-weight:700;}
+.exp-org{font-size:13px;color:#555;margin:3px 0;}
+.exp-date{font-size:11px;color:var(--orange);font-weight:600;}
+.exp-desc{font-size:13px;color:#666;line-height:1.6;margin-top:8px;}
+.lang-grid{display:flex;gap:16px;flex-wrap:wrap;}
+.lang-card{background:#fff;border:1px solid #f0e4d0;border-radius:10px;padding:14px 20px;display:flex;align-items:center;gap:12px;}
+.lang-flag{width:36px;height:36px;background:var(--light-orange);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.lang-flag i{font-size:16px;color:var(--orange);}
+.lang-name{font-size:14px;font-weight:700;}
+.lang-level{font-size:12px;color:#888;}
+.contact-section{background:linear-gradient(135deg,#FFF8F0,#FEF0D8);text-align:center;padding:3rem;}
+.contact-section h2{font-size:20px;font-weight:700;margin-bottom:8px;}
+.contact-section p{font-size:14px;color:#666;margin-bottom:1.5rem;}
+.contact-cards{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.contact-card{background:#fff;border:1px solid #f0e4d0;border-radius:12px;padding:16px 24px;text-align:center;min-width:140px;}
+.contact-card i{font-size:22px;color:var(--orange);margin-bottom:8px;display:block;}
+.contact-card .cc-label{font-size:11px;color:#888;margin-bottom:4px;}
+.contact-card .cc-val{font-size:13px;font-weight:600;}
+footer{text-align:center;padding:1.5rem;font-size:12px;color:#aaa;border-top:1px solid #f0e4d0;}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">CFG</span>
+  <div class="nav-links">
+    <a href="#competences">Compétences</a>
+    <a href="#projets">Projets</a>
+    <a href="#experience">Expérience</a>
+    <a href="#formation">Formation</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="avatar">CFG</div>
+  <div class="hero-text">
+    <h1>Cisse Fatoumata Gnoi</h1>
+    <div class="subtitle">Étudiante en Informatique · Développeuse d'Application</div>
+    <p>Passionnée par le développement logiciel et l'Intelligence Artificielle, je construis des solutions numériques adaptées aux défis africains. Actuellement en Licence 3 Informatique à l'ISPA et en formation IA/Machine Learning.</p>
+    <div class="badges">
+      <span class="badge">IA & Machine Learning</span>
+      <span class="badge">Développement Web</span>
+      <span class="badge">Abidjan, Côte d'Ivoire</span>
+    </div>
+    <div class="contact-row">
+      <span><i class="ti ti-phone"></i> 0505094582</span>
+      <span><i class="ti ti-mail"></i> fatimagnoi@gmail.com</span>
+    </div>
+  </div>
+</div>
+
+<section id="competences">
+  <div class="section-title">Compétences techniques</div>
+  <div class="skills-grid">
+    <div class="skill-card"><i class="ti ti-brand-python"></i><div class="name">Python</div><div class="level">IA / Machine Learning</div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+    <div class="skill-card"><i class="ti ti-brand-php"></i><div class="name">PHP & POO</div><div class="level">Intermédiaire</div><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+    <div class="skill-card"><i class="ti ti-brand-react"></i><div class="name">React</div><div class="level">Front-end</div><div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div></div>
+    <div class="skill-card"><i class="ti ti-database"></i><div class="name">SQL</div><div class="level">Bases de données</div><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+    <div class="skill-card"><i class="ti ti-layers-subtract"></i><div class="name">Laravel</div><div class="level">Framework PHP</div><div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div></div>
+    <div class="skill-card"><i class="ti ti-chart-dots"></i><div class="name">Machine Learning</div><div class="level">En formation</div><div class="skill-bar"><div class="skill-fill" style="width:45%"></div></div></div>
+  </div>
+</section>
+
+<section id="projets" style="background:#FAFAFA;">
+  <div class="section-title">Projets</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="proj-header">
+        <div class="proj-icon"><i class="ti ti-plant-2"></i></div>
+        <div><div class="proj-title">AgriFund CI</div><div class="proj-org">Orange Digital Center · Fév. 2026</div></div>
+      </div>
+      <div class="proj-desc">Étude et conception d'une solution digitale de financement agricole dans le cadre du programme Digigreen & Agri. Analyse des besoins et présentation devant jury.</div>
+      <div class="proj-tags"><span class="tag">Analyse de besoins</span><span class="tag">Solution digitale</span><span class="tag">AgriTech</span></div>
+    </div>
+    <div class="project-card">
+      <div class="proj-header">
+        <div class="proj-icon"><i class="ti ti-brain"></i></div>
+        <div><div class="proj-title">Projets IA/ML</div><div class="proj-org">Bootcamp IA · 2025–2026</div></div>
+      </div>
+      <div class="proj-desc">Développement de modèles d'apprentissage automatique et exploration des algorithmes de Machine Learning avec Python dans le cadre de la formation intensive.</div>
+      <div class="proj-tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Data Science</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-title">Expérience professionnelle</div>
+  <div class="exp-card">
+    <div class="exp-logo"><i class="ti ti-building"></i></div>
+    <div>
+      <div class="exp-title">Stagiaire en Développement</div>
+      <div class="exp-org">Alliance Technologie Corporation SA (ATC SA)</div>
+      <div class="exp-date">22 Juillet 2024 – 23 Août 2024 · Abidjan</div>
+      <div class="exp-desc">Participation aux activités de développement applicatif. Découverte de l'environnement professionnel tech et application des connaissances académiques en contexte réel.</div>
+    </div>
+  </div>
+</section>
+
+<section id="formation" style="background:#FAFAFA;">
+  <div class="section-title">Formation</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-date">2025 – 2026</div><div class="tl-title">Licence 3 en Informatique (IDA)</div><div class="tl-sub">Institut Supérieur Polytechnique d'Afrique · Abidjan</div></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-date">2025 – 2026</div><div class="tl-title">Formation IA & Machine Learning</div><div class="tl-sub">Bootcamp intensif · Python, algorithmes ML</div></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-date">2024 – 2025</div><div class="tl-title">Licence 2 en Informatique (IDA)</div><div class="tl-sub">Institut Supérieur Polytechnique d'Afrique</div></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-date">2023 – 2024</div><div class="tl-title">Licence 1 en Informatique (IDA)</div><div class="tl-sub">Institut Supérieur Polytechnique d'Afrique</div></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-date">2022 – 2023</div><div class="tl-title">Baccalauréat Série D</div><div class="tl-sub">Lycée Municipal Adjamé Williamsville</div></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-date">2020 – 2021</div><div class="tl-title">BEPC</div><div class="tl-sub">Collège Panthéon Adjamé/Williamsville</div></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">Langues</div>
+  <div class="lang-grid">
+    <div class="lang-card"><div class="lang-flag"><i class="ti ti-message-language"></i></div><div><div class="lang-name">Français</div><div class="lang-level">Langue natale</div></div></div>
+    <div class="lang-card"><div class="lang-flag"><i class="ti ti-message-language"></i></div><div><div class="lang-name">Anglais</div><div class="lang-level">Niveau académique</div></div></div>
+  </div>
+</section>
+
+<div id="contact" class="contact-section">
+  <h2>Me contacter</h2>
+  <p>Disponible pour des opportunités de stage, projets ou collaborations</p>
+  <div class="contact-cards">
+    <div class="contact-card"><i class="ti ti-phone"></i><div class="cc-label">Téléphone</div><div class="cc-val">0505094582</div></div>
+    <div class="contact-card"><i class="ti ti-phone"></i><div class="cc-label">Téléphone 2</div><div class="cc-val">0713667407</div></div>
+    <div class="contact-card"><i class="ti ti-mail"></i><div class="cc-label">Email</div><div class="cc-val">fatimagnoi@gmail.com</div></div>
+    <div class="contact-card"><i class="ti ti-map-pin"></i><div class="cc-label">Localisation</div><div class="cc-val">Abidjan, CI</div></div>
+  </div>
+</div>
+
+<footer>© 2026 Cisse Fatoumata Gnoi · Portfolio</footer>
+</body>
+</html>
